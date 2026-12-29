@@ -1,0 +1,89 @@
+name: CrUnicoder
+version: 2.2
+main: unicoder.unicoder.UnicoderPlugin
+api-version: 1.13
+folia-supported: true
+author: Croxlv
+description: "Advanced chat guard: unicode filter, multi-level swear detection, blocked-items packet guard, auction guard, anti-spam, Discord webhooks, /playerinfo, and multi-language support."
+
+commands:
+  crunicoder:
+    description: Main admin command for CrUnicoder.
+    aliases: [unicoder, ucreload, crunicoderreload]
+    permission: crunicoder.admin
+    usage: "/<command> [reload]"
+  clearchat:
+    description: Clears the chat for all players.
+    aliases: [cc, chatclear]
+    permission: crunicoder.clearchat
+    usage: "/<command>"
+  playerinfo:
+    description: Shows detailed info about an online player.
+    aliases: [pinfo, uinfo]
+    permission: crunicoder.admin
+    usage: "/<command> <player>"
+  cban:
+    description: "Ban a player permanently."
+    permission: crunicoder.ban
+  ctempban:
+    description: "Ban a player temporarily."
+    permission: crunicoder.tempban
+  cunban:
+    description: "Unban a player."
+    permission: crunicoder.unban
+  cmute:
+    description: "Mute a player permanently."
+    permission: crunicoder.mute
+  ctempmute:
+    description: "Mute a player temporarily."
+    permission: crunicoder.tempmute
+  cunmute:
+    description: "Unmute a player."
+    permission: crunicoder.unmute
+  cipban:
+    description: "IP Ban a player permanently."
+    permission: crunicoder.ipban
+  cunipban:
+    description: "Unban an IP."
+    permission: crunicoder.unipban
+  ckick:
+    description: "Kick a player."
+    permission: crunicoder.kick
+
+permissions:
+  crunicoder.admin:
+    description: Full admin access (reload, playerinfo, bypass).
+    default: op
+  crunicoder.bypass:
+    description: Bypass unicode, swear, and blocked-item filters.
+    default: false
+  crunicoder.clearchat:
+    description: Allows use of /clearchat.
+    default: op
+  crunicoder.ban:
+    description: Allows use of /cban.
+    default: op
+  crunicoder.tempban:
+    description: Allows use of /ctempban.
+    default: op
+  crunicoder.unban:
+    description: Allows use of /cunban.
+    default: op
+  crunicoder.mute:
+    description: Allows use of /cmute.
+    default: op
+  crunicoder.tempmute:
+    description: Allows use of /ctempmute.
+    default: op
+  crunicoder.unmute:
+    description: Allows use of /cunmute.
+    default: op
+  crunicoder.ipban:
+    description: Allows use of /cipban.
+    default: op
+  crunicoder.unipban:
+    description: Allows use of /cunipban.
+    default: op
+  crunicoder.kick:
+    description: Allows use of /ckick.
+    default: op

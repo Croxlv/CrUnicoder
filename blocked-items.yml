@@ -1,0 +1,8 @@
+# Unicoder - Blocked Items Configuration
+# List Bukkit Material names (uppercase) to fully block.
+# These items cannot be: crafted, picked up, moved in inventory, or renamed in an anvil.
+# Full material list: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
+
+blocked_items:
+# - BUNDLE
+# - WRITTEN_BOOK

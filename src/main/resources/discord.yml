@@ -1,0 +1,12 @@
+# CrUnicoder - Discord Webhook Configuration
+# 1. Paste your Discord webhook URL into 'webhook_url'.
+# 2. Set 'enabled' to true and run /crunicoder reload.
+enabled: false
+webhook_url: "PASTE_DISCORD_WEBHOOK_URL_HERE"
+
+embed:
+  username: "CrUnicoder Guard"
+  avatar_url: ""
+  title: "⚠️ Chat Rule Violation"
+  color: 16753920
+  footer: "CrUnicoder System"

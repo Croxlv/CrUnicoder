@@ -1,0 +1,22 @@
+prefix: "&4CrUnicoder &8» "
+messages:
+  unicode_warning: "&cMesajın engellendi. Yasak unicode karakterler veya semboller kullandığı için susturuldun."
+  swear_warning: "&cMesajın engellendi. Küfür kullanımı nedeniyle susturuldun."
+  strict_emoji_warning: "&cSunucuya ait sembol veya emojileri (:ornek:, vb.) sohbette kullanamazsın."
+  reload_success: "&aCrUnicoder yapılandırması başarıyla yeniden yüklendi."
+  no_permission: "&cBu komutu kullanmak için izniniz yok."
+  chat_cleared: "&eSohbet &6%player% &etarafından temizlendi."
+  blocked_item: "&cBu eşyayı alamaz veya kullanamazsın. Envanterinden kaldırıldı."
+  blocked_item_auction: "&cYasak isimli bir eşyayı mezata koyamazsın."
+  item_chat_violation: "&cElindeki eşyanın adı yasak içerik barındırdığından sohbette gösterilemiyor."
+  spam_warning: "&cLütfen yavaşla. Çok hızlı mesaj gönderiyorsun."
+  repeat_warning: "&cLütfen aynı mesajı tekrar etme."
+  caps_warning: "&cLütfen aşırı büyük harf kullanma."
+  caps_warning_corrected: "&eMesajınız aşırı büyük harf içerdiği için otomatik olarak küçük harfe çevrildi."
+  ad_blocked: "&cMesajınız reklam, link veya IP adresi içerdiği için engellendi."
+
+punishments:
+  ban_kick_format: "&cBu sunucudan Yasaklandınız!\n&7Sebep: &f%reason%\n&7Süre: &f%expiry%\n&7Yetkili: &f%operator%"
+  ipban_kick_format: "&cBu sunucudan IP Adresiniz Yasaklandı!\n&7Sebep: &f%reason%\n&7Süre: &f%expiry%\n&7Yetkili: &f%operator%"
+  mute_message: "&cSusturuldunuz!\n&7Sebep: &f%reason%\n&7Kalan Süre: &f%expiry%"
+  kick_format: "&cSunucudan atıldınız!\n&7Sebep: &f%reason%\n&7Yetkili: &f%operator%"

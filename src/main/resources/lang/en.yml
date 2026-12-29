@@ -1,0 +1,22 @@
+prefix: "&4CrUnicoder &8» "
+messages:
+  unicode_warning: "&cYour message was blocked because it contains prohibited unicode characters or symbols. You have been muted."
+  swear_warning: "&cYour message was blocked due to profanity. You have been muted."
+  strict_emoji_warning: "&cYou cannot use server symbols or emojis (:example:, etc.) in chat."
+  reload_success: "&aCrUnicoder configuration successfully reloaded."
+  no_permission: "&cYou do not have permission to use this command."
+  chat_cleared: "&eChat cleared by &6%player%&e."
+  blocked_item: "&cYou cannot obtain or use this item. It has been removed from your inventory."
+  blocked_item_auction: "&cYou cannot list an item with a prohibited name in the auction."
+  item_chat_violation: "&cYour item's display name contains prohibited content and cannot be shown in chat."
+  spam_warning: "&cPlease slow down. You are sending messages too fast."
+  repeat_warning: "&cPlease do not repeat the same message."
+  caps_warning: "&cPlease do not use excessive capital letters."
+  caps_warning_corrected: "&eYour message was automatically converted to lowercase because of excessive CAPS."
+  ad_blocked: "&cYour message was blocked because it contains links or IP addresses."
+
+punishments:
+  ban_kick_format: "&cYou are Banned from this server!\n&7Reason: &f%reason%\n&7Expiry: &f%expiry%\n&7Operator: &f%operator%"
+  ipban_kick_format: "&cYou are IP Banned from this server!\n&7Reason: &f%reason%\n&7Expiry: &f%expiry%\n&7Operator: &f%operator%"
+  mute_message: "&cYou are muted!\n&7Reason: &f%reason%\n&7Remaining: &f%expiry%"
+  kick_format: "&cYou were kicked from this server!\n&7Reason: &f%reason%\n&7Operator: &f%operator%"

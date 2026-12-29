@@ -1,0 +1,322 @@
+commands:
+  punish_unicode: "tempmute %player% 15m Unicode Usage --sender=CrUnicoderGuard"
+  punish_swear_level_1: "tempmute %player% 10m Slang Usage --sender=CrUnicoderGuard"
+  punish_swear_level_2: "tempmute %player% 30m Swearing --sender=CrUnicoderGuard"
+  punish_swear_level_3: "tempmute %player% 1d Heavy Swearing --sender=CrUnicoderGuard"
+
+# Custom ban, kick, mute, ipban system settings
+custom_punishment_system:
+  enabled: true
+
+# Language for player-facing messages.
+# Available: en, tr, ru, de, es, fr
+# Add your own in plugins/CrUnicoder/lang/<code>.yml
+locale: "en"
+
+# Regex for normal characters. Anything outside this will be blocked.
+# Simplified to common ASCII and Turkish characters.
+allowed_characters_regex: "^[a-zA-Z0-9 \\!\\?\\.\\,\\:\\;\\-\\_\\+\\=\\(\\)\\[\\]\\{\\}\\*\\&\\%\\$\\#\\@\\'\\\"\\/\\\\ğüşıöçĞÜŞİÖÇ]*$"
+
+# Specific regex patterns to block (e.g., :skill_gui:, :emoji:)
+blocked_patterns:
+  - "(?i):[a-zA-Z0-9_-]+:"
+  - "[\\u00A7]"  # § character (ItemsAdder)
+  - "[\\uE000-\\uF8FF]"  # Private Use Area (ItemsAdder characters)
+  - "[\\uFDD0-\\uFDEF]"  # Noncharacters (ItemsAdder)
+  - "[\\uF900-\\uFAFF]"  # CJK Compatibility (ItemsAdder)
+  - "[\\u0378-\\u0379]"  # Directionality special characters
+
+# Toggle swear filtering per language (true = blocked, false = allowed)
+# Example: setting tr: false lets players swear in Turkish while keeping de/en/etc. blocked.
+swear_filter_languages:
+  tr: true   # Turkish (Türkçe)
+  en: true   # English (İngilizce)
+  de: true   # German (Almanca)
+  es: true   # Spanish (İspanyolca)
+  fr: true   # French (Fransızca)
+  ru: true   # Russian (Rusça)
+  ku: true   # Kurdish (Kürtçe)
+
+swear_filters:
+  level_1:
+    tr:
+      # Turkish mild insults/slang (10 min)
+      - "(?i)\\b(mal|salak|aptal|gerizekal[ıi]|ahmak|beyinsiz|dingil|dallama|davar|s[ıi][ğg][ıi]r|[öo]k[üu]z|keriz|lale|yav[şs]ak|[şs]erefsiz|haysiyetsiz|karaktersiz|h[ıi]yar|zibidi|d[üu]mb[üu]k|gavat|veled|velet|s[üu]rt[üu]k|ka[şs]ar|kaltak|enayi|ezik|çöp|moruk|mankafa|[şs][ıi]ll[ıi]k|züppe|dangalak|h[öo]d[üu]k|k[ıi]ro|g[öo]t|pislik|sünepe|tipsiz|b[öo]n|al[ıi]k|avanak|embesil|budala|geri[\\s]*zekal[ıi]|kafas[ıi]z|h[ıi]mb[ıi]l|[öo]k[üu]z|e[şs]ek|it|k[öo]pek|hayvan|maymun|gerizekal[ıi]|sallamazan|çomar|çullu|sersem|haylaz|namussuz|ahlaks[ıi]z|edepsiz|terbiyesiz|sayg[ıi]s[ıi]z|ay[ıi]ps[ıi]z|angut|abaza|abazan|lavuk|liboş|cenabet|cibiliyets[ıi]z|cibilliyets[ıi]z|p[ıi]s[ıi]r[ıi]k|kepaze|[şs][ıi]rf[ıi]nt[ıi]|s[üu]pr[üu]nt[üu]|pasakl[ıi]|uyuz|manyak|avrat|atkafas[ıi]|mikrop|gerzek|deli|artist|aklell[eı]|aptas[ıi]|saç[ıi]m[ıi]z|ahmak|mankafa|s[öo]p|lümpen|hımbıl|sünepe|görgüsüz|kaypak|geri zekal[ıi]|orospu[\\s]*çoc[uü][ğg][uü]|göt[\\s]*herif|sahte|kaltakl[ıi]k|it[\\s]*oğlu|yoz|kıç|iblis|şıllık|kancık|şapşal|ahmak[\\s]*oğlu|deli[\\s]*ibişi|sümsük|kaşar|gerzeklik|salakl[ıi]k)\\b"
+    en:
+      # English mild insults/slang (10 min)
+      - "(?i)\\b(idiot|stupid|dumb|noob|loser|moron|trash|crap|suck[s]?|fool|jerk|dork|scumbag|retard|imbecile|dummy|dimwit|airhead|blockhead|numskull|bonehead|knucklehead|halfwit|lamebrain|meathead|doofus|dipstick|nitwit|twit|git|plonker|muppet|cretin|buffoon|oaf|lout|boor|clod|dolt|dunce|ignoramus|nincompoop|ninny|nit|twerp|wally|berk|prat|pillock|divvy|numpty|dobber|bawbag|walloper|rocket|balloon|tadger|dobber|dumbass|jackwagon|muppethead|butthead|knob|piss off|sod off|get lost|go to hell|shut up|shut your mouth|nonce|wasteman|wasteguy|bum|lowlife|deadbeat|sleazebag|slimeball|ratface|dipshit|tard|mong|spaz|freak|weirdo|creep|pervert|maniac)\\b"
+    de:
+      # German mild insults (10 min)
+      - "(?i)\\b(doof|dumm|depp|mist|trottel|arsch|schwachkopf|blödmann|idiot|vollidiot|hirni|pfosten|spacko|mongo|knalltüte|hornochse|vollpfosten|doofmann|dämlack|opa|loser|versager|trottel|blindfisch|einfaltspinsel|taube|nuss|schafskopf|hohlkopf|flachzange|schnarchnase|trampel|tollpatsch)\\b"
+    es:
+      # Spanish mild insults (10 min)
+      - "(?i)\\b(tonto|idiota|estupido|estúpido|baboso|menso|imbécil|imbecil|tarado|bobo|bruto|bestia|burro|animal|memo|majadero|necio|paleto|patán|zoquete|corto|mindundi|pazguato|lerdo|tardado|torpe|ganso|mequetrefe|pelmazo|molesto|pesado|cargante|tocapelotas|pesao)\\b"
+    fr:
+      # French mild insults (10 min)
+      - "(?i)\\b(idiot|bete|bête|stupide|con|merde|naze|andouille|crétin|creton|imbécile|abruti|abrutti|gland|bouffon|neuneu|débile|débil|minus|rigolo|pauvre|loser|raté|minable|nullard|boulet|empaffé|nul|flemmard|fainéant|nouille|patate|couillon|couyon|balourd|couard|peureux)\\b"
+    ru:
+      # Russian mild insults (10 min)
+      - "(?i)\\b(дурак|идиот|тупой|дебил|лох|лошара|придурок|болван|балда|олух|пень|осёл|баран|козёл|козел|урод|придурь|слабак|трус|неудачник|лузер|чмо|дебильный|олень|чайник|растяпа|горе|недотёпа|растяпа|бестолочь|тюфяк|разиня|тупица|ничтожество|ничтожность)\\b"
+
+  level_2:
+    tr:
+      # Turkish mid-level swear/abbreviation/bypass (30 min)
+      - "(?i)\\ba[\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*k\\b"
+      - "(?i)\\ba[\\s\\.\\-\\_]*k\\b"
+      - "(?i)\\ba[\\s\\.\\-\\_]*q\\b"
+      - "(?i)\\ba[\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*q\\b"
+      - "(?i)\\bs[\\s\\.\\-\\_]*[k]?[\\s\\.\\-\\_]*m\\b" # skm
+      - "(?i)\\bs[\\s\\.\\-\\_]*q[\\s\\.\\-\\_]*m\\b"
+      - "(?i)\\bo[\\s\\.\\-\\_]*ç\\b"
+      - "(?i)\\bo[\\s\\.\\-\\_]*c\\b"
+      - "(?i)\\bs[\\s\\.\\-\\_]*g\\b" # sg
+      - "(?i)y[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*r?[\\s\\.\\-\\_]*k"
+      - "(?i)p[\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*ç"
+      - "(?i)a[\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*k"
+      - "(?i)y[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*r?[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*k"
+      - "(?i)[şs][\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*k[\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*r" # siktir
+      - "(?i)[şs][\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*k[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*y[\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*m" # sikeyim
+      - "(?i)[şs][\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*k[\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*m" # sikim
+      - "(?i)[şs][\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*k[\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*[şs]" # sikiş
+      - "(?i)[şs][\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*k[\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*k" # sikik
+      - "(?i)p[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*z[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*v[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*k"
+      - "(?i)g[\\s\\.\\-\\_]*[oö0][\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*[v]?[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*n"
+      - "(?i)g[\\s\\.\\-\\_]*[oö0][\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*o[\\s\\.\\-\\_]*[şs]" # götoş
+      - "(?i)o[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*o[\\s\\.\\-\\_]*s[\\s\\.\\-\\_]*p[\\s\\.\\-\\_]*u"
+      - "(?i)p[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*[şs][\\s\\.\\-\\_]*t"
+      - "(?i)a[\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*[b][\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*[iı1!]" # ambiti
+      - "(?i)d[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*y[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*k"
+      # Turkish additional bypass variants (30 min)
+      - "(?i)\\bg[\\s\\.\\-\\_]*[oö0][\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*[üu]"
+      - "(?i)\\ba[\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*[ıi][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[ıi]"
+      - "(?i)\\bp[\\s\\.\\-\\_]*[ıi][\\s\\.\\-\\_]*[çc][\\s\\.\\-\\_]*[ıi]"
+      - "(?i)\\bd[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*[lL][\\s\\.\\-\\_]*[kK][\\s\\.\\-\\_]*[aA][\\s\\.\\-\\_]*v[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*k"
+      - "(?i)\\b[çc][\\s\\.\\-\\_]*[uü][\\s\\.\\-\\_]*k[\\s\\.\\-\\_]*[ıi][\\s\\.\\-\\_]*r"
+      - "(?i)\\bm[\\s\\.\\-\\_]*[eE][\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*[eE]"
+      - "(?i)\\b[şs][\\s\\.\\-\\_]*[oö][\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*k"
+      - "(?i)\\bk[\\s\\.\\-\\_]*[ıi][\\s\\.\\-\\_]*[çc]"
+      - "(?i)(?U)\\bo[\\s\\.\\-\\_]*[çc]\\b"
+      - "(?i)(?U)\\bo[\\s\\.\\-\\_]*e\\b"
+      - "(?i)\\bp[\\s\\.\\-\\_]*[ou][\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[oa0u]"
+      - "(?i)\\b[iı][\\s\\.\\-\\_]*b[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*e" # ibne
+      - "(?i)\\bi[\\s\\.\\-\\_]*p[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*e\\b" # ipne (bypass)
+      - "(?i)\\bp[\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*[çc]\\b" # piç
+      - "(?i)\\bp[\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*c\\b" # pic (ascii bypass)
+      - "(?i)\\by[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*k" # yarak
+      - "(?i)\\by[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*k" # yrrack bypass
+      - "(?i)\\bk[\\s\\.\\-\\_]*o[\\s\\.\\-\\_]*d[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*n" # kodumun
+      - "(?i)\\bo[\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*z[\\s\\.\\-\\_]*b[\\s\\.\\-\\_]*[iı][\\s\\.\\-\\_]*r" # otuzbir
+      - "(?i)\\bg[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*v" # genelev
+      - "(?i)\\bk[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*h[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*e" # kerhane
+      - "(?i)\\bk[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*h[\\s\\.\\-\\_]*p[\\s\\.\\-\\_]*e" # kahpe
+      - "(?i)\\bf[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*h[\\s\\.\\-\\_]*[iı][\\s\\.\\-\\_]*[şs][\\s\\.\\-\\_]*e" # fahişe
+      - "(?i)\\bk[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*k" # kaltak
+      - "(?i)\\bk[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*[iı][\\s\\.\\-\\_]*k" # kancık
+      - "(?i)\\bd[\\s\\.\\-\\_]*[öo][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*k" # dönek
+      - "(?i)\\bs[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*k[\\s\\.\\-\\_]*s[\\s\\.\\-\\_]*o" # sakso
+      - "(?i)\\ba[\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*[iı][\\s\\.\\-\\_]*k" # atmık
+      - "(?i)\\bm[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*f[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*t" # malafat
+      - "(?i)\\bp[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*v[\\s\\.\\-\\_]*y[\\s\\.\\-\\_]*o[\\s\\.\\-\\_]*n" # pavyon
+    en:
+      # English mid-level swear/abbreviation/bypass (30 min)
+      - "(?i)f[\\s\\.\\-\\_\\*]*u[\\s\\.\\-\\_\\*]*c[\\s\\.\\-\\_\\*]*k"
+      - "(?i)s[\\s\\.\\-\\_\\$]*h[\\s\\.\\-\\_1\\!\\*]*[iı][\\s\\.\\-\\_]*t"
+      - "(?i)b[\\s\\.\\-\\_]*[iı1\\!\\*][\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*h"
+      - "(?i)a[\\s\\.\\-\\_\\@]*s[\\s\\.\\-\\_]*s[\\s\\.\\-\\_]*h[\\s\\.\\-\\_]*o[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*[e3]"
+      - "(?i)a[\\s\\.\\-\\_\\@]*s[\\s\\.\\-\\_]*s\\b"
+      - "(?i)d[\\s\\.\\-\\_]*[iı1\\!\\*][\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*k"
+      - "(?i)p[\\s\\.\\-\\_]*[e3][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[iı1\\!\\*][\\s\\.\\-\\_]*s"
+      - "(?i)v[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*g[\\s\\.\\-\\_]*[iı1\\!\\*][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*a"
+      - "(?i)w[\\s\\.\\-\\_]*h[\\s\\.\\-\\_]*[o0][\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*[e3]"
+      - "(?i)\\b(lmao|lmfa|wtf|stfu|bullshit|horseshit|jackass|bastard|douchebag|prick|twat|tosser|wanker|bellend|numpty|sod|bloody|bollocks|bugger|blimey|arsehole|shithead|fuckhead|shitstain|cumshot|jizz|boner|dildo|slut|hoe|thot|skank|tramp|ho\\b|slag|tart)\\b"
+      - "(?i)\\b(pussy|cock|cunt|cumshot|jizz|boner|dildo|slut|hoe|thot|skank|whore|faggot|prick|twat|wanker|bellend|arsehole|shithead|fuckhead|bastard|douchebag|jackass|bullshit|horseshit|tosser|slag|tart|lmao|wtf|stfu|goddamn|shitstain|motherf|son of a bitch|sonuvabitch|asshole|asshat|assclown|cock sucker|dickhead|dickwad|dickweed|dickface|dickbag|cockhead|fucknugget|shitbag|shitbox|shitface|dumbfuck|fuckwit|fuckface|fucknut|clusterfuck|mindfuck|goatfuck|ratfuck|shitlord|fucktard|fuckstick|spunk|cumrag|jizzface|skank ass|slutbag|whore mouth|cum guzzler|ball licker)\\b"
+    de:
+      # German mid-level swear/bypass (30 min)
+      - "(?i)\\b(arschloch|schlampe|penner|wixxer|pisser|wixer|mistkerl|dreckskerl|drecksack|drecksau|lump|schuft|schmierlappen|schmierfinke|schmierfink|ratte|rüpel|rotzlöffel|rotzlümmel|rotzgör|flittchen|flittche|luder|scheuche|geier|aas|miststück|drecksweib|teufelsweib|hexe|megäre|furie|xanthippe|drachen|göre|gör|schnepfe|trampel|kuh|ziege|gans|schaf|esel|rindvieh|trottel|dussel|depp|dummkopf|blödmann|vollidioten|volldepp|vollpfosten|vollhorst|vollhonk)\\b"
+      - "(?i)a[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*s[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*h[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*o[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*h"
+      - "(?i)w[\\s\\.\\-\\_]*i[\\s\\.\\-\\_]*x[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*r" # wixer bypass
+      - "(?i)s[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*h[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*p[\\s\\.\\-\\_]*e" # schlampe bypass
+    es:
+      # Spanish mid-level swear/bypass (30 min)
+      - "(?i)\\b(cabron|cabrón|mierda|coño|pendejo|joder|mamon|mamón|gilipollas|gilipolla|gilipo|capullo|capull|carajo|hostia|hostias|mecagon|mecagón|cojones|cojone|marrano|guarro|cerdo|bestia|animal|burro|asno|imbécil|imbecil|subnormal|mongolo|mongol|retrasado|retrasada|tarado|tarada|loco|loca|pirado|pirada|chiflado|chiflada|chalado|chalada|paleto|paleta|cateto|cateta|palurdo|palurda|garrulo|garrula|mamarracho|mamarracha)\\b"
+      - "(?i)p[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*a"
+      - "(?i)g[\\s\\.\\-\\_]*i[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*i[\\s\\.\\-\\_]*p[\\s\\.\\-\\_]*o[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*s" # gilipollas bypass
+      - "(?i)c[\\s\\.\\-\\_]*[oó0][\\s\\.\\-\\_]*j[\\s\\.\\-\\_]*[oó0][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*s" # cojones bypass
+    fr:
+      # French mid-level swear/bypass (30 min)
+      - "(?i)\\b(connard|salaud|salope|putain|chieur|batard|bâtard|enfoiré|enfoire|fumier|ordure|charogne|raclure|lâche|lache|couard|traitre|traître|vendu|vendue|traître|raté|ratée|nul|nulle|loser|minable|minables|gueux|va te faire|pisse copie|tête de noeud|tete de noeud|gros con|grosse conne|fils de pute|fille de pute|sale bête|sale bete|merdeux|merdeuse|chiant|chiante|casse couilles|casse-couilles|emmerder|emmerdeur|emmerdeuse|salopard|saloparde)\\b"
+      - "(?i)e[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*f[\\s\\.\\-\\_]*o[\\s\\.\\-\\_]*i[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*[eé]" # enfoiré bypass
+      - "(?i)f[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*i[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*r" # fumier bypass
+    ru:
+      # Russian mid-level swear/bypass (30 min)
+      - "(?i)\\b(сука|блядь|говно|мудак|пидор|гандон|гондон|шлюха|шалава|курва|тварь|скотина|животное|гадина|подонок|подлец|мразь|сволочь|гад|засранец|сранец|вонючка|вонь|дерьмо|дерьмовый|козлина|козлище|свинья|баран|осёл|тупица|чмошник|лузер|лох|лошара|нищеброд|нищий|бомж|бомжара|уродина|урод|рожа|рожожа|харя|морда|жирдяй|жиртрест|толстяк)\\b"
+      - "(?i)с[\\s\\.\\-\\_]*у[\\s\\.\\-\\_]*к[\\s\\.\\-\\_]*а" # сука bypass
+      - "(?i)б[\\s\\.\\-\\_]*л[\\s\\.\\-\\_]*я[\\s\\.\\-\\_]*д[\\s\\.\\-\\_]*ь" # блядь bypass
+      - "(?i)м[\\s\\.\\-\\_]*у[\\s\\.\\-\\_]*д[\\s\\.\\-\\_]*а[\\s\\.\\-\\_]*к" # мудак bypass
+      - "(?i)г[\\s\\.\\-\\_]*о[\\s\\.\\-\\_]*в[\\s\\.\\-\\_]*н[\\s\\.\\-\\_]*о" # говно bypass
+
+  level_3:
+    tr:
+      # Turkish heavy swears (Family, Religion/Values) (1 Day)
+      - "(?i)a[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[ıi1!]" # Ananı
+      - "(?i)b[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*[ıi1!][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[ıi1!]" # Bacını
+      - "(?i)a[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[aA][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[ıi1!][\\s\\.\\-\\_]*s[ıi]k" # Ananı sik
+      - "(?i)b[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*[ıi][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[ıi][\\s\\.\\-\\_]*s[ıi]k" # Bacını sik
+      - "(?i)s[\\s\\.\\-\\_]*[üu][\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[i1!]" # Sülaleni
+      - "(?i)s[\\s\\.\\-\\_]*o[\\s\\.\\-\\_]*y[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*u" # Soyunu
+      - "(?i)e[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*d[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*d[\\s\\.\\-\\_]*[ıi1!][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[ıi1!]" # Ecdadını
+      - "(?i)a[\\s\\.\\-\\_]*v[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*d[\\s\\.\\-\\_]*[ıi1!][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[ıi1!]" # Avradını
+      - "(?i)a[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*h.*s[iı]k" # Allahını s.
+      - "(?i)k[\\s\\.\\-\\_]*[iı][\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*p.*s[iı]k" # Kitabını s.
+      - "(?i)d[\\s\\.\\-\\_]*[iı][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[iı].*s[iı]k" # Dinini s.
+      - "(?i)[öo][\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*[üu][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[üu].*s[iı]k" # Ölünü s.
+      - "(?i)s[iı]k[e]?rt[iı]r[iı]m"
+      - "(?i)a[\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*[ıi][\\s\\.\\-\\_]*[ğg][\\s\\.\\-\\_]*[ıi][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*a"
+      - "(?i)[öo]l[üu]s[üu]n[üu][\\s\\.\\-\\_]*s[iı]k[e]?y[iı]m"
+      - "(?i)[ıi]rz[ıi]n[ıi][\\s\\.\\-\\_]*s[iı]k[e]?y[iı]m"
+      - "(?i)k[\\s\\.\\-\\_]*[aA][\\s\\.\\-\\_]*[bB][\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*[iı]" # Kabrini
+      - "(?i)[aA][\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*[oO][\\s\\.\\-\\_]*[kK]" # amok
+      - "(?i)s[\\s\\.\\-\\_]*[kK][\\s\\.\\-\\_]*[eE][\\s\\.\\-\\_]*y[\\s\\.\\-\\_]*[eE][\\s\\.\\-\\_]*y[\\s\\.\\-\\_]*[iı]m" # skeyeyim bypass
+      - "(?i)b[\\s\\.\\-\\_]*[aA][\\s\\.\\-\\_]*[bB][\\s\\.\\-\\_]*[aA][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[ıi]" # babanı
+      - "(?i)b[\\s\\.\\-\\_]*[aA][\\s\\.\\-\\_]*[bB][\\s\\.\\-\\_]*[aA][\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[ıi].*s[iı]k" # babanı sik
+      - "(?i)a[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[iı1!].*s[\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*k" # anneni sikiyim
+      - "(?i)b[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*b[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*[ıi1!].*s[\\s\\.\\-\\_]*[iı1!][\\s\\.\\-\\_]*k" # babanı sikiyim
+      - "(?i)[aA][\\s\\.\\-\\_]*m[\\s\\.\\-\\_]*[kK]" # amk bypass
+      - "(?i)[aA][\\s\\.\\-\\_]*[mM][\\s\\.\\-\\_]*[qQ]" # amq
+      - "(?i)s[\\s\\.\\-\\_]*[iı][\\s\\.\\-\\_]*[kK][\\s\\.\\-\\_]*[eE][\\s\\.\\-\\_]*y[\\s\\.\\-\\_]*[iı][\\s\\.\\-\\_]*m" # sikeyim
+      # Turkish threat / violence patterns (1 Day)
+      - "(?i)[öo]ld[üu]rece[ğg][iı]m" # öldüreceğim
+      - "(?i)[öo]ld[üu]r[üu]r[üu]m" # öldürürüm
+      - "(?i)b[oö][ğg]az[ıi]n[ıi].*kes" # boğazını kese
+      - "(?i)kezzap" # yüzüne kezzap atarım
+      - "(?i)b[iı][çc]a[ğg][iı].*karn[iı]na" # bıçağı karnına
+      - "(?i)karn[iı]n[iı].*de[şs]erim" # karnını deşerim
+      - "(?i)asar[iı]m.*keserim" # asarım keserim
+      - "(?i)y[üu]z[üu]n[üu].*keserim" # yüzünü keserim
+      - "(?i)g[oö]z[üu]n[üu].*keserim" # gözünü keserim
+      - "(?i)komaya.*sokar[iı]m" # komaya sokarım
+      - "(?i)intihar.*et" # intihar et
+    ku:
+      # Kurdish heavy swear patterns (1 Day)
+      - "(?i)kuzz?ete" # kuzzete (am - Kurdish)
+      - "(?i)d[iı].*pırkat" # dı pirkate (sikerim - Kurdish)
+      - "(?i)[çc]atenni" # catenni / caten (sikmek - Kurdish)
+      - "(?i)kune.*tekk[iı]m" # kunatekkım (götüne - Kurdish)
+      - "(?i)kuze.*tekk[iı]m" # kuzetekkım (amına - Kurdish)
+      - "(?i)bawete.*d[iı]" # bawete dı (babanın - heavily cursed)
+      - "(?i)bawem[iı].*d[iı]" # bawemı dı (babam sik- Kurdish)
+      - "(?i)mala.*bawete" # mala bawete (babanın evi - Kurdish curse)
+      - "(?i)r[iı]hem[iı].*jit" # rıhemı jite (senden nefret - Kurdish)
+    en:
+      # English heavy swears (1 Day)
+      - "(?i)m[\\s\\.\\_]*[o0][\\s\\.\\_]*t[\\s\\.\\_]*h[\\s\\.\\_]*[e3][\\s\\.\\_]*r[\\s\\.\\_]*f[\\s\\.\\_]*u[\\s\\.\\_]*c[\\s\\.\\_]*k"
+      - "(?i)\\bmofo\\b"
+      - "(?i)n[\\s\\.\\_]*[i1!][\\s\\.\\_]*g[\\s\\.\\_]*g[\\s\\.\\_]*[a@er3]" # Nigga, nigger
+      - "(?i)f[\\s\\.\\_]*[a@][\\s\\.\\_]*g[\\s\\.\\_]*g[\\s\\.\\-\\_]*o[\\s\\.\\_]*t" # Faggot
+      - "(?i)\\b(fag|kys|kys|kms|end yourself|die in a fire)\\b"
+      - "(?i)k[\\s]*i[\\s]*l[\\s]*l[\\s]*y[\\s]*o[\\s]*u[\\s]*r[\\s]*s[\\s]*e[\\s]*l[\\s]*f"
+      - "(?i)r[\\s]*a[\\s]*p[\\s]*e[\\s]*d?" # Rape, raped
+      - "(?i)s[\\s]*u[\\s]*i[\\s]*c[\\s]*i[\\s]*d[\\s]*e"
+      - "(?i)\\b(chink|spic|wetback|cracker|coon|gook|towelhead|sandnigger|rag[\\s]?head|beaner|zipperhead|porch monkey|jungle bunny|half breed|mongrel|gyp|gypsy|jew rat|kike|hymie|yid|darkie|wog|nig nog|colored|sambo|tar baby|jungle bunny|cotton picker|paddy|mick|kraut|fritz|boche|frog|limey|gringo|yanky|yank|redneck|hillbilly|white trash|honky|honkey|peckerwood)\\b"
+    de:
+      # German heavy swears (1 Day)
+      - "(?i)\\b(hurensohn|fotze|ficker|arschficker|hure|wichser|dreckswichser|dreckshure|nutte|strich|strichjunge|ficken|fickt|verfickt|verpiss dich|fick dich|leck mich|leck mich am arsch|lmaa|fick|geile sau|alte hure|alte schachtel|mistvieh|drecksstück|dreckssack|drecksvieh|dreckshund|drecksköter|miststück|mistvich|miestück|kotzbrocken|rotzgör|schlimmste)\\b"
+      - "(?i)h[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*s[\\s\\.\\-\\_]*o[\\s\\.\\-\\_]*h[\\s\\.\\-\\_]*n" # hurensohn bypass
+      - "(?i)f[\\s\\.\\-\\_]*[oö][\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*z[\\s\\.\\-\\_]*e" # fotze bypass
+      - "(?i)v[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*p[\\s\\.\\-\\_]*i[\\s\\.\\-\\_]*s[\\s\\.\\-\\_]*s[\\s\\.\\-\\_]*d[\\s\\.\\-\\_]*i[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*h" # verpiss dich bypass
+    es:
+      # Spanish heavy swears (1 Day)
+      - "(?i)\\b(hijo de puta|maricon|maricón|puta|chupaverga|chupa verga|vete a la mierda|a la mierda|que te jodan|te jodo|te voy a matar|te mato|voy a matarte|me cago en tu madre|me cago en tu puta madre|me cago en dios|hostia puta|me cago en la leche|me cago en dios|te voy a partir|puta mierda|mierda pinchada|culo|culero|culon|culona|maricona|mariquita|afeminado|bollera|tortillera|sarasa|saraso|pervertido|degenerado|degenerada|violador|abusador|abusadora|putero|proxeneta|chulo de putas|macarra)\\b"
+      - "(?i)h[\\s\\.\\-\\_]*i[\\s\\.\\-\\_]*j[\\s]*o[\\s]*d[\\s\\.\\-\\_]*e[\\s]*p[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*a" # hijo de puta bypass
+      - "(?i)m[\\s\\.\\-\\_]*[eé][\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*a[\\s\\.\\-\\_]*g[\\s\\.\\-\\_]*o" # me cago bypass
+      - "(?i)v[\\s\\.\\-\\_]*[eé][\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*e[\\s]*a[\\s]*l[\\s\\.\\-\\_]*a[\\s]*m[\\s\\.\\-\\_]*i[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*r[\\s\\.\\-\\_]*d[\\s\\.\\-\\_]*a" # vete a la mierda bypass
+    fr:
+      # French heavy swears (1 Day)
+      - "(?i)\\b(encule|enculé|fils de pute|pute|nique ta mere|nique ta mère|nique ta famille|va te faire foutre|va te faire enculer|va te faire voir|ta gueule|ferme ta gueule|ftg|vtff|vtfe|fils de pute|fille de pute|putasse|pétasse|tapette|pd|pédale|pédé|pede|tantouze|tarlouze|travestie|travesti|violeur|agresseur|assassin|tue toi|suicide toi|crève|creve|mort|espèce d'enculé|ta mère|ta mere|sale nègre|sale negre|sale arabe|sale juif|sale blanc|sale noir|sale beur|islamiste|terroriste)\\b"
+      - "(?i)f[\\s\\.\\-\\_]*i[\\s\\.\\-\\_]*l[\\s]*d[\\s\\.\\-\\_]*e[\\s]*p[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*t[\\s\\.\\-\\_]*e" # fils de pute bypass
+      - "(?i)e[\\s\\.\\-\\_]*n[\\s\\.\\-\\_]*c[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*[eé]" # enculé bypass
+      - "(?i)t[\\s\\.\\-\\_]*a[\\s]*g[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*e[\\s\\.\\-\\_]*u[\\s\\.\\-\\_]*l[\\s\\.\\-\\_]*e" # ta gueule bypass
+    ru:
+      # Russian heavy swears (1 Day)
+      - "(?i)\\b(хуй|пизда|ебать|хуесос|долбоёб|пидорас|бля|ебалан|ёбаный|ёб|ёба|ёб твою|ёб твою мать|твою мать|пошёл нахуй|пошёл ты|иди нахуй|иди ты|сдохни|умри|убью|убить|зарежу|смерть|убийца|насильник|педофил|маньяк|извращенец|извращенка|гей|педик|пидор|гомик|педераст|гомосексуал|транс|трансгендер|лесбиянка|лесби|бисекс|шлюха по жизни|шлюховатая|шлюховатый|проститутка|путана|блядища|тварюга|тварь конченая|конченый|конченая|конченое|ублюдок|выродок|недочеловек|недоносок|нежить|нечисть)\\b"
+      - "(?i)х[\\s\\.\\-\\_]*у[\\s\\.\\-\\_]*й" # хуй bypass
+      - "(?i)п[\\s\\.\\-\\_]*и[\\s\\.\\-\\_]*з[\\s\\.\\-\\_]*д[\\s\\.\\-\\_]*а" # пизда bypass
+      - "(?i)е[\\s\\.\\-\\_]*б[\\s\\.\\-\\_]*а[\\s\\.\\-\\_]*т[\\s\\.\\-\\_]*ь" # ебать bypass
+      - "(?i)п[\\s\\.\\-\\_]*о[\\s\\.\\-\\_]*ш[\\s\\.\\-\\_]*[её][\\s\\.\\-\\_]*л[\\s]*н[\\s\\.\\-\\_]*а[\\s\\.\\-\\_]*х[\\s\\.\\-\\_]*у[\\s\\.\\-\\_]*й" # пошёл нахуй bypass
+      - "(?i)т[\\s\\.\\-\\_]*в[\\s\\.\\-\\_]*о[\\s\\.\\-\\_]*ю[\\s]*м[\\s\\.\\-\\_]*а[\\s\\.\\-\\_]*т[\\s\\.\\-\\_]*ь" # твою мать bypass
+
+blocked_commands:
+  - "/pl"
+  - "/plugins"
+  - "/bukkit:pl"
+  - "/bukkit:plugins"
+  - "/plugman"
+  - "/?"
+  - "/bukkit:?"
+  - "/about"
+  - "/bukkit:about"
+  - "/ver"
+  - "/version"
+  - "/bukkit:ver"
+  - "/bukkit:version"
+  - "/icanhasbukkit"
+
+blocked_command_message: "&6You are not allowed to use this command."
+
+# ─── Item-in-Chat Filter ─────────────────────────────────────────────────────
+# When a player types the trigger word (e.g. [item]) in chat, their held item's
+# display name is checked against unicode and swear filters.
+# If a violation is found the message is cancelled and the player is warned.
+item_in_chat:
+  enabled: true
+  trigger: "[item]"
+
+# ─── Auction Guard ────────────────────────────────────────────────────────────
+# Blocks players from putting items with prohibited names into auction GUIs.
+# Any inventory whose title contains one of the keywords below is treated as an
+# auction window. Add keywords that match your auction plugin's GUI titles.
+auction_guard:
+  enabled: true
+  title_keywords:
+    - "auction"
+    - "ah"
+    - "bazaar"
+    - "market"
+    - "shop"
+    - "sell"
+    - "trade"
+    - "listing"
+
+# ─── Anti-Spam System ────────────────────────────────────────────────────────
+anti_spam:
+  enabled: true
+  flood:
+    enabled: true
+    max_messages: 3
+    interval_seconds: 4
+    mute_command: "" # optional: "tempmute %player% 5m Flood --sender=UnicoderGuard"
+  repeat:
+    enabled: true
+    max_repeats: 2
+    mute_command: ""
+  caps:
+    enabled: true
+    min_length: 6
+    threshold: 70
+    mute_command: ""
+
+# ─── Tab-Complete Blocker ────────────────────────────────────────────────────
+# Prevents non-admin players from tab-completing blocked commands.
+tab_complete_blocker:
+  enabled: true
+
+# ─── Anti-Advertising System (Reklam Engeli) ────────────────────────────────
+anti_advertising:
+  enabled: true
+  block_links: true
+  block_ips: true
+  block_discord: true
+  whitelist:
+    - "my-server.com"
+    - "google.com"
+  punish_command: "tempmute %player% 30m Advertising --sender=CrUnicoderGuard"
